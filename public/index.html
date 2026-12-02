@@ -201,18 +201,36 @@
                     </div>
                 </div>
 
-                <p class="preview-notice">
-                    Это только предварительный просмотр.
-                    Письмо пока не отправлено.
+                <p class="preview-notice" id="preview-notice">
+                  Это только предварительный просмотр.
+                  Письмо пока не отправлено.
                 </p>
-
+              
+              <div class="preview-actions">
                 <button
-                    type="button"
-                    class="secondary-button"
-                    id="edit-letter"
-                >
-                    Вернуться к редактированию
+                  type="button"
+                  class="primary-button submit-button"
+                  id="send-letter"
+                  >
+                  Отправить письмо
+                  <span>→</span>
                 </button>
+                
+                <button
+                  type="button"
+                  class="secondary-button"
+                  id="edit-letter"
+                  >
+                  Вернуться к редактированию
+                </button>
+              </div>
+              
+              <p
+                class="form-note"
+                id="send-status"
+                role="status"
+                aria-live="polite"
+                ></p>
 
             </div>
 
