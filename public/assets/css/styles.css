@@ -1257,3 +1257,160 @@ textarea:focus-visible {
     }
 
 }
+
+/* =========================================
+   CHRISTMAS WALL — LETTER CARDS
+========================================= */
+
+.wall-board {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+    align-items: start;
+    gap: 25px;
+}
+
+
+/* 1. CARD */
+
+.letter-card {
+    position: relative;
+
+    min-width: 0;
+    padding: 25px 23px;
+
+    border: 1px solid var(--paper-dark);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.45),
+            transparent 65%
+        ),
+        var(--paper-light);
+
+    box-shadow:
+        3px 5px 12px rgba(61, 57, 47, 0.12);
+
+    animation: letter-arrive 0.5s ease both;
+}
+
+.letter-card:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.letter-card:nth-child(odd) {
+    transform: rotate(-0.7deg);
+}
+
+
+/* 2. HEADER */
+
+.letter-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid var(--paper-dark);
+}
+
+.letter-card-stamp {
+    display: grid;
+    place-items: center;
+
+    width: 28px;
+    height: 28px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    color: var(--burgundy);
+    font-size: 14px;
+}
+
+.letter-card-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+
+/* 3. MESSAGE */
+
+.letter-card-message {
+    margin: 20px 0 25px;
+
+    color: var(--ink);
+    font-family: var(--font-heading);
+    font-size: 16px;
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* 4. FOOTER */
+
+.letter-card-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding-top: 13px;
+
+    border-top: 1px solid var(--paper-dark);
+}
+
+.letter-card-nickname {
+    color: var(--burgundy);
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-style: italic;
+}
+
+.letter-card-date {
+    color: var(--ink-light);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+
+/* 5. ANIMATION */
+
+@keyframes letter-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 6. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .letter-card {
+        animation: none;
+    }
+}
+
+@media (max-width: 420px) {
+    .wall-board {
+        gap: 18px;
+        padding: 17px;
+    }
+
+    .letter-card {
+        padding: 22px 19px;
+    }
+}
