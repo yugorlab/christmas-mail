@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Christmas Mail — новогодняя почта для тёплых слов, поздравлений и маленьких чудес."
+    >
+
+    <meta name="theme-color" content="#26382f">
+
+    <title>Christmas Mail — Новогодняя почта</title>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script src="assets/js/main.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a class="logo" href="index.html">
+            <span class="logo-mark">✉</span>
+            <span>Christmas Mail</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link active">Главная</a>
+            <a href="wall.html" class="nav-link">Стена писем</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Главный экран -->
+
+        <section class="hero">
+            <div class="hero-content">
+
+                <p class="eyebrow">
+                    ✦ NEW YEAR 2027 ✦
+                </p>
+
+                <h1>
+                    Время<br>
+                    <span>писем.</span>
+                </h1>
+
+                <p class="hero-description">
+                    В преддверии Нового года особенно хочется
+                    сказать что-то тёплое. Оставь здесь свои
+                    пожелания, поздравления или просто несколько
+                    добрых слов.
+                </p>
+
+                <a href="#write-letter" class="primary-button">
+                    Написать письмо
+                    <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="hero-illustration" aria-hidden="true">
+                <div class="postmark">
+                    <span>DEC</span>
+                    <strong>31</strong>
+                    <span>2026</span>
+                </div>
+
+                <div class="mailbox">
+                    <div class="mailbox-flag"></div>
+                    <div class="mailbox-roof"></div>
+                    <div class="mailbox-body">
+                        <div class="mailbox-slot"></div>
+                        <div class="mailbox-label">
+                            CHRISTMAS<br>POST
+                        </div>
+                    </div>
+                    <div class="mailbox-stand"></div>
+                </div>
+
+                <span class="decor decor-star">✦</span>
+                <span class="decor decor-snow">❄</span>
+                <span class="decor decor-snow-two">✧</span>
+            </div>
+        </section>
+
+        <!-- Краткое описание -->
+
+        <section class="intro-strip">
+            <div class="intro-item">
+                <span class="intro-icon">❧</span>
+                <p>Тёплые слова</p>
+            </div>
+
+            <div class="intro-divider"></div>
+
+            <div class="intro-item">
+                <span class="intro-icon">✉</span>
+                <p>Анонимные письма</p>
+            </div>
+
+            <div class="intro-divider"></div>
+
+            <div class="intro-item">
+                <span class="intro-icon">❄</span>
+                <p>Новогоднее настроение</p>
+            </div>
+        </section>
+
+        <!-- Форма письма -->
+
+        <section class="write-section" id="write-letter">
+
+            <div class="section-heading">
+                <p class="eyebrow">THE CHRISTMAS POST OFFICE</p>
+                <h2>Твоё письмо</h2>
+                <p>
+                    Не обязательно подбирать идеальные слова.
+                    Главное — чтобы они шли от сердца.
+                </p>
+            </div>
+
+            <form class="letter-form" id="letter-form">
+
+                <div class="form-group">
+                    <label for="nickname">От кого?</label>
+
+                    <input
+                        type="text"
+                        id="nickname"
+                        name="nickname"
+                        placeholder="Твой псевдоним"
+                        maxlength="40"
+                        autocomplete="off"
+                    >
+                </div>
+
+                <label class="anonymous-option">
+                    <input
+                        type="checkbox"
+                        id="anonymous"
+                        name="anonymous"
+                    >
+
+                    <span class="custom-checkbox"></span>
+
+                    <span>
+                        Отправить анонимно
+                        <small>Твоё имя не будет отображаться.</small>
+                    </span>
+                </label>
+
+                <div class="form-group">
+                    <label for="message">Текст письма</label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        placeholder="Дорогой друг..."
+                        maxlength="600"
+                        rows="7"
+                        required
+                    ></textarea>
+
+                    <div class="character-counter">
+                        <span id="char-count">0</span> / 600
+                    </div>
+                </div>
+
+                <button type="submit" class="primary-button submit-button">
+                    Предварительный просмотр
+                    <span>→</span>
+                </button>
+
+                <p class="form-note">
+                    Все письма проходят проверку модерацией
+                    перед публикацией.
+                </p>
+
+            </form>
+
+            <!-- Предварительный просмотр -->
+
+            <div class="letter-preview hidden" id="letter-preview">
+
+                <div class="preview-header">
+                    <span>YOUR LETTER</span>
+                    <span>✦</span>
+                </div>
+
+                <div class="preview-paper">
+                    <p class="preview-recipient">С наилучшими пожеланиями,</p>
+
+                    <p class="preview-message" id="preview-message"></p>
+
+                    <div class="preview-signature">
+                        <span>Отправитель:</span>
+                        <strong id="preview-nickname"></strong>
+                    </div>
+                </div>
+
+                <p class="preview-notice">
+                    Это только предварительный просмотр.
+                    Письмо пока не отправлено.
+                </p>
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="edit-letter"
+                >
+                    Вернуться к редактированию
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Переход к стене писем -->
+
+        <section class="wall-invitation">
+
+            <div class="wall-invitation-content">
+                <p class="eyebrow">THE CHRISTMAS WALL</p>
+
+                <h2>Письма, которые<br>объединяют.</h2>
+
+                <p>
+                    Здесь будут собраны поздравления и пожелания,
+                    которыми участники захотели поделиться
+                    со всеми.
+                </p>
+
+                <a href="wall.html" class="secondary-button">
+                    Открыть стену писем →
+                </a>
+            </div>
+
+            <div class="wall-decoration" aria-hidden="true">
+                <div class="envelope">
+                    <div class="envelope-flap"></div>
+                    <div class="envelope-seal">✦</div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Made with warmth and a little Christmas magic.</p>
+
+        <div class="footer-brand">
+            <span>Christmas Mail</span>
+            <span class="footer-separator">×</span>
+            <span>YugorLAB × Kyodo</span>
+        </div>
+
+        <p class="footer-year">© 2026–2027</p>
+    </footer>
+
+</body>
+</html>
