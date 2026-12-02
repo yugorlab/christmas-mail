@@ -1,0 +1,180 @@
+/* =========================================
+   CHRISTMAS MAIL
+   Letters API — POST
+   YugorLAB × Kyodo
+========================================= */
+
+
+function jsonResponse(data, status = 200) {
+    return new Response(JSON.stringify(data), {
+        status,
+        headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "no-store"
+        }
+    });
+}
+
+
+export async function onRequestPost({ request, env }) {
+
+    // 1. CHECK CONTENT TYPE
+
+    const contentType = request.headers.get("Content-Type") || "";
+
+    if (!contentType.toLowerCase().startsWith("application/json")) {
+        return jsonResponse({
+            error: "Ожидается JSON."
+        }, 415);
+    }
+
+
+    // 2. CHECK REQUEST SIZE
+
+    const rawBody = await request.text();
+
+    const bodySize = new TextEncoder().encode(rawBody).length;
+
+    if (bodySize > 8192) {
+        return jsonResponse({
+            error: "Размер запроса слишком большой."
+        }, 413);
+    }
+
+
+    // 3. PARSE JSON
+
+    let data;
+
+    try {
+        data = JSON.parse(rawBody);
+    } catch {
+        return jsonResponse({
+            error: "Некорректный формат данных."
+        }, 400);
+    }
+
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+        return jsonResponse({
+            error: "Некорректные данные письма."
+        }, 400);
+    }
+
+
+    // 4. VALIDATE MESSAGE
+
+    if (typeof data.message !== "string") {
+        return jsonResponse({
+            error: "Текст письма обязателен."
+        }, 400);
+    }
+
+    const message = data.message.trim();
+
+    const messageLength = Array.from(message).length;
+
+    if (messageLength < 1 || messageLength > 600) {
+        return jsonResponse({
+            error: "Текст должен содержать от 1 до 600 символов."
+        }, 400);
+    }
+
+
+    // 5. VALIDATE ANONYMOUS MODE
+
+    if (
+        data.isAnonymous !== undefined &&
+        typeof data.isAnonymous !== "boolean"
+    ) {
+        return jsonResponse({
+            error: "Некорректное значение анонимности."
+        }, 400);
+    }
+
+    const isAnonymous = data.isAnonymous === true;
+
+
+    // 6. VALIDATE NICKNAME
+
+    let nickname = null;
+
+    if (!isAnonymous) {
+
+        if (
+            data.nickname !== undefined &&
+            typeof data.nickname !== "string"
+        ) {
+            return jsonResponse({
+                error: "Некорректный псевдоним."
+            }, 400);
+        }
+
+        nickname = (data.nickname || "").trim();
+
+        if (Array.from(nickname).length > 40) {
+            return jsonResponse({
+                error: "Псевдоним не должен превышать 40 символов."
+            }, 400);
+        }
+
+        if (!nickname) {
+            nickname = null;
+        }
+    }
+
+
+    // 7. CHECK DATABASE
+
+    if (!env.DB) {
+        console.error("Christmas Mail: D1 database binding is missing.");
+
+        return jsonResponse({
+            error: "Сервис временно недоступен."
+        }, 503);
+    }
+
+
+    // 8. SAVE LETTER
+
+    const id = crypto.randomUUID();
+
+    try {
+
+        await env.DB.prepare(`
+            INSERT INTO letters (
+                id,
+                nickname,
+                message,
+                is_anonymous,
+                status
+            )
+            VALUES (?, ?, ?, ?, 'pending')
+        `)
+            .bind(
+                id,
+                nickname,
+                message,
+                isAnonymous ? 1 : 0
+            )
+            .run();
+
+
+        // 9. SUCCESS
+
+        return jsonResponse({
+            ok: true,
+            id,
+            message: "Письмо отправлено на проверку модерации."
+        }, 201);
+
+    } catch (error) {
+
+        console.error("Christmas Mail: Failed to save letter.", error);
+
+        return jsonResponse({
+            error: "Не удалось сохранить письмо. Попробуй позже."
+        }, 500);
+
+    }
+
+}
