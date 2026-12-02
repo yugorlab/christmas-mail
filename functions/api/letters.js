@@ -178,3 +178,76 @@ export async function onRequestPost({ request, env }) {
     }
 
 }
+
+/* =========================================
+   LETTERS API — GET
+   Public Approved Letters
+   YugorLAB × Kyodo
+========================================= */
+
+
+export async function onRequestGet({ env }) {
+
+    // 1. CHECK DATABASE
+
+    if (!env.DB) {
+        console.error("Christmas Mail: D1 database binding is missing.");
+
+        return jsonResponse({
+            error: "Сервис временно недоступен."
+        }, 503);
+    }
+
+
+    // 2. GET APPROVED LETTERS
+
+    try {
+
+        const result = await env.DB.prepare(`
+            SELECT
+                id,
+                nickname,
+                message,
+                is_anonymous,
+                created_at
+            FROM letters
+            WHERE status = 'approved'
+            ORDER BY created_at DESC
+            LIMIT 100
+        `).all();
+
+
+        // 3. PREPARE PUBLIC DATA
+
+        const letters = (result.results || []).map(letter => ({
+            id: letter.id,
+            nickname: letter.is_anonymous
+                ? null
+                : letter.nickname,
+            message: letter.message,
+            isAnonymous: Boolean(letter.is_anonymous),
+            createdAt: letter.created_at
+        }));
+
+
+        // 4. SUCCESS
+
+        return jsonResponse({
+            ok: true,
+            letters
+        });
+
+    } catch (error) {
+
+        console.error(
+            "Christmas Mail: Failed to load letters.",
+            error
+        );
+
+        return jsonResponse({
+            error: "Не удалось загрузить письма."
+        }, 500);
+
+    }
+
+}
