@@ -1191,3 +1191,69 @@ textarea:focus-visible {
         animation-iteration-count: 1 !important;
     }
 }
+
+/* =========================================
+   CHRISTMAS WALL — ADDITIONAL STYLES
+========================================= */
+
+.wall-decoration-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    margin-top: 25px;
+
+    color: var(--gold);
+}
+
+.wall-decoration-line::before,
+.wall-decoration-line::after {
+    width: 65px;
+    height: 1px;
+
+    background: var(--gold);
+    content: "";
+}
+
+.wall-information {
+    max-width: 550px;
+    margin: 65px auto 0;
+
+    text-align: center;
+}
+
+.wall-information-icon {
+    color: var(--burgundy);
+    font-size: 28px;
+}
+
+.wall-information h2 {
+    margin: 10px 0;
+
+    color: var(--forest);
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.wall-information p {
+    margin: 10px 0;
+
+    color: var(--ink-light);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+@media (max-width: 520px) {
+
+    .wall-information {
+        margin-top: 45px;
+        padding: 0 8px;
+    }
+
+    .wall-information h2 {
+        font-size: 22px;
+    }
+
+}
