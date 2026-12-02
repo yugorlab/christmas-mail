@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="robots"
+        content="noindex, nofollow"
+    >
+
+    <meta name="theme-color" content="#26382f">
+
+    <title>Почтовое отделение — Christmas Mail</title>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <script
+        src="assets/js/admin.js"
+        defer
+    ></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a class="logo" href="index.html">
+            <span class="logo-mark">✉</span>
+            <span>Christmas Mail</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link">Главная</a>
+            <a href="wall.html" class="nav-link">Стена писем</a>
+        </nav>
+
+    </header>
+
+
+    <main class="admin-main">
+
+        <!-- PAGE HEADING -->
+
+        <section class="admin-heading">
+
+            <p class="eyebrow">THE POSTMASTER OFFICE</p>
+
+            <h1>Почтовое отделение</h1>
+
+            <p>
+                Каждое письмо хранит чью-то маленькую
+                историю. Проверь послания перед тем,
+                как отправить их на рождественскую стену.
+            </p>
+
+            <div class="wall-decoration-line">
+                <span>✦</span>
+            </div>
+
+        </section>
+
+
+        <!-- MODERATION DASHBOARD -->
+
+        <section class="admin-dashboard">
+
+            <div class="admin-toolbar">
+
+                <div class="admin-counter">
+                    <span class="admin-counter-icon">✉</span>
+
+                    <div>
+                        <strong id="pending-count">—</strong>
+                        <span>Ожидают проверки</span>
+                    </div>
+                </div>
+
+                <button
+                    class="secondary-button admin-refresh"
+                    id="refresh-letters"
+                    type="button"
+                >
+                    ↻ Обновить
+                </button>
+
+            </div>
+
+
+            <!-- STATUS -->
+
+            <div
+                class="admin-status"
+                id="admin-status"
+                role="status"
+                aria-live="polite"
+            >
+                Загружаем почту...
+            </div>
+
+
+            <!-- LETTER LIST -->
+
+            <div
+                class="admin-letter-list"
+                id="admin-letter-list"
+            >
+
+                <!-- Letters are inserted by admin.js -->
+
+            </div>
+
+
+            <!-- EMPTY STATE -->
+
+            <div
+                class="admin-empty hidden"
+                id="admin-empty"
+            >
+
+                <div class="admin-empty-icon">✧</div>
+
+                <h2>Все письма разобраны!</h2>
+
+                <p>
+                    На столе пока нет новых посланий.
+                    Можно немного отдохнуть — почтальон
+                    обязательно принесёт ещё.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTNOTE -->
+
+        <section class="admin-footnote">
+
+            <div>❧</div>
+
+            <p>
+                Одобренные письма появляются на публичной
+                стене. Отклонённые остаются в базе данных,
+                но никогда не публикуются.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <p>Private workspace for Christmas Mail moderators.</p>
+
+        <div class="footer-brand">
+            <span>Christmas Mail</span>
+            <span class="footer-separator">×</span>
+            <span>YugorLAB × Kyodo</span>
+        </div>
+
+        <p class="footer-year">© 2026–2027</p>
+
+    </footer>
+
+</body>
+</html>
