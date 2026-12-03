@@ -91,7 +91,7 @@ async function checkRateLimit(request, env) {
 
 export async function onRequestPost({ request, env }) {
 
-   // 1. CHECK REQUEST ORIGIN
+       // 1. CHECK REQUEST ORIGIN
 
     const origin = request.headers.get("Origin");
     const expectedOrigin = new URL(request.url).origin;
@@ -101,7 +101,7 @@ export async function onRequestPost({ request, env }) {
             error: "Источник запроса не разрешён."
         }, 403);
     }
-
+   
     // 1.1. CHECK REQUEST ORIGIN
 
     const origin = request.headers.get("Origin");
@@ -116,8 +116,8 @@ export async function onRequestPost({ request, env }) {
 
     // 1.2. CHECK CONTENT TYPE
 
-    const contentType = request.headers.get("Content-Type") || "";
-    const mediaType = contentType
+   const contentType = request.headers.get("Content-Type") || "";
+   const mediaType = contentType
         .split(";")[0]
         .trim()
         .toLowerCase();
