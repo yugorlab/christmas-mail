@@ -1770,3 +1770,33 @@ textarea:focus-visible {
     text-decoration-color: var(--gold);
     text-underline-offset: 3px;
 }
+
+/* SVG ICONS */
+
+.svg-icon {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+}
+
+.logo-mark .svg-icon {
+    width: 19px;
+    height: 19px;
+}
+
+.wall-empty-icon .svg-icon {
+    width: 38px;
+    height: 38px;
+}
+
+.wall-information-icon .svg-icon {
+    width: 34px;
+    height: 34px;
+}
+
+.wall-decoration-line .svg-icon {
+    width: 16px;
+    height: 16px;
+}
