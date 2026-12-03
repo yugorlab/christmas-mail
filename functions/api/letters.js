@@ -222,6 +222,31 @@ export async function onRequestPost({ request, env }) {
         }, 503);
     }
 
+   // CHECK RATE LIMIT
+
+    const rateLimit = await checkRateLimit(request, env);
+
+    if (rateLimit.unavailable) {
+        return jsonResponse({
+            error: "Не удалось проверить частоту отправки."
+        }, 503);
+    }
+
+    if (!rateLimit.allowed) {
+        return new Response(
+            JSON.stringify({
+                error: "Слишком много писем. Попробуйте немного позже."
+            }),
+            {
+                status: 429,
+                headers: {
+                    "Content-Type": "application/json; charset=utf-8",
+                    "Cache-Control": "no-store",
+                    "Retry-After": String(rateLimit.retryAfter)
+                }
+            }
+        );
+    }
 
     // 8. SAVE LETTER
 
