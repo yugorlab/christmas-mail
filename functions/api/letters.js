@@ -91,6 +91,17 @@ async function checkRateLimit(request, env) {
 
 export async function onRequestPost({ request, env }) {
 
+   // 1. CHECK REQUEST ORIGIN
+
+    const origin = request.headers.get("Origin");
+    const expectedOrigin = new URL(request.url).origin;
+
+    if (!origin || origin !== expectedOrigin) {
+        return jsonResponse({
+            error: "Источник запроса не разрешён."
+        }, 403);
+    }
+
     // 1.1. CHECK REQUEST ORIGIN
 
     const origin = request.headers.get("Origin");
