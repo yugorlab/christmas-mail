@@ -25,12 +25,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const editButton = document.getElementById("edit-letter");
     const sendButton = document.getElementById("send-letter");
     const sendStatus = document.getElementById("send-status");
+    const honeypotInput = document.getElementById("website");
 
 
     // 2. CHECK ELEMENTS
 
     if (
         !form ||
+        !honeypotInput ||
         !nicknameInput ||
         !anonymousCheckbox ||
         !messageInput ||
@@ -169,6 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
             nickname: nicknameInput.value.trim(),
             isAnonymous: anonymousCheckbox.checked,
             message: messageInput.value.trim()
+            website: honeypotInput.value
         };
 
         const originalButtonHTML = sendButton.innerHTML;
