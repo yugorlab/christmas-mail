@@ -296,8 +296,6 @@ export async function onRequestPatch({ request, env }) {
 
     const authError = await requireAdmin(request, env);
 
-    const authError = await requireAdmin(request, env);
-
     if (authError) {
         return authError;
     }
