@@ -217,6 +217,17 @@ async function requireAdmin(request, env) {
 
 export async function onRequestGet({ request, env }) {
 
+       // 1. CHECK REQUEST ORIGIN
+
+    const origin = request.headers.get("Origin");
+    const expectedOrigin = new URL(request.url).origin;
+
+    if (!origin || origin !== expectedOrigin) {
+        return jsonResponse({
+            error: "Источник запроса не разрешён."
+        }, 403);
+    }
+
     const authError = await requireAdmin(request, env);
 
     if (authError) {
@@ -301,7 +312,12 @@ export async function onRequestPatch({ request, env }) {
 
     const contentType = request.headers.get("Content-Type") || "";
 
-    if (!contentType.toLowerCase().startsWith("application/json")) {
+    const mediaType = contentType
+        .split(";")[0]
+        .trim()
+        .toLowerCase();
+
+    if (mediaType !== "application/json") {
         return jsonResponse({
             error: "Ожидается JSON."
         }, 415);
