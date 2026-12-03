@@ -639,10 +639,22 @@ textarea:focus-visible {
     background: var(--forest);
 }
 
-.anonymous-option input:checked + .custom-checkbox::after {
+.custom-checkbox .svg-icon {
+    width: 13px;
+    height: 13px;
+
     color: var(--gold-light);
-    content: "✓";
-    font-size: 13px;
+    opacity: 0;
+    transform: scale(0.75);
+
+    transition:
+        opacity 0.15s ease,
+        transform 0.15s ease;
+}
+
+.anonymous-option input:checked + .custom-checkbox .svg-icon {
+    opacity: 1;
+    transform: scale(1);
 }
 
 .anonymous-option input:focus-visible + .custom-checkbox {
