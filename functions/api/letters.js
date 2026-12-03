@@ -18,11 +18,27 @@ function jsonResponse(data, status = 200) {
 
 export async function onRequestPost({ request, env }) {
 
-    // 1. CHECK CONTENT TYPE
+    // 1.1. CHECK REQUEST ORIGIN
+
+    const origin = request.headers.get("Origin");
+    const expectedOrigin = new URL(request.url).origin;
+
+    if (!origin || origin !== expectedOrigin) {
+        return jsonResponse({
+            error: "Источник запроса не разрешён."
+        }, 403);
+    }
+
+
+    // 1.2. CHECK CONTENT TYPE
 
     const contentType = request.headers.get("Content-Type") || "";
+    const mediaType = contentType
+        .split(";")[0]
+        .trim()
+        .toLowerCase();
 
-    if (!contentType.toLowerCase().startsWith("application/json")) {
+    if (mediaType !== "application/json") {
         return jsonResponse({
             error: "Ожидается JSON."
         }, 415);
