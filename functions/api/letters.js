@@ -15,6 +15,79 @@ function jsonResponse(data, status = 200) {
     });
 }
 
+async function checkRateLimit(request, env) {
+    const ip = request.headers.get("CF-Connecting-IP");
+
+    // Without Cloudflare's client IP, we cannot apply the limit safely.
+    if (!ip) {
+        return {
+            allowed: false,
+            unavailable: true
+        };
+    }
+
+    // Hash the IP instead of storing the original address.
+    const digest = await crypto.subtle.digest(
+        "SHA-256",
+        new TextEncoder().encode(ip)
+    );
+
+    const ipHash = Array.from(new Uint8Array(digest))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+
+    const now = Math.floor(Date.now() / 1000);
+
+    // Remove old records to prevent the table from growing indefinitely.
+    await env.DB.prepare(`
+        DELETE FROM rate_limits
+        WHERE window_start < ? - 86400
+    `).bind(now).run();
+
+    // Atomically create or update the counter.
+    const result = await env.DB.prepare(`
+        INSERT INTO rate_limits (
+            ip_hash,
+            window_start,
+            request_count
+        )
+        VALUES (?, ?, 1)
+
+        ON CONFLICT(ip_hash) DO UPDATE SET
+
+            window_start = CASE
+                WHEN rate_limits.window_start <= ? - 600
+                THEN ?
+                ELSE rate_limits.window_start
+            END,
+
+            request_count = CASE
+                WHEN rate_limits.window_start <= ? - 600
+                THEN 1
+                WHEN rate_limits.request_count < 5
+                THEN rate_limits.request_count + 1
+                ELSE 5
+            END
+
+        RETURNING request_count, window_start
+    `).bind(
+        ipHash,
+        now,
+        now,
+        now,
+        now
+    ).first();
+
+    const retryAfter = Math.max(
+        1,
+        600 - (now - result.window_start)
+    );
+
+    return {
+        allowed: result.request_count <= 5,
+        retryAfter
+    };
+}
 
 export async function onRequestPost({ request, env }) {
 
