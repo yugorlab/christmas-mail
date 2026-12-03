@@ -149,6 +149,22 @@ export async function onRequestPost({ request, env }) {
         }, 400);
     }
 
+    // 3.1. HONEYPOT CHECK
+    if (
+       data.website !== undefined &&
+       typeof data.website !== "string"
+    ) {
+       return jsonResponse({
+          error: "Некорректные данные."
+       }, 400);
+    }
+  
+  if (data.website && data.website.trim()) {
+    return jsonResponse({
+        error: "Некорректные данные."
+    }, 400);
+  }
+
 
     // 4. VALIDATE MESSAGE
 
