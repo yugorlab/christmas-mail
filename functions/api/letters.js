@@ -224,13 +224,20 @@ export async function onRequestPost({ request, env }) {
 
    // CHECK RATE LIMIT
 
-    const rateLimit = await checkRateLimit(request, env);
+    let rateLimit;
+   
+   try {
+      rateLimit = await checkRateLimit(request, env);
+   } catch (error) {
+      console.error(
+        "Christmas Mail: Rate limit check failed.",
+        error
+    );
 
-    if (rateLimit.unavailable) {
-        return jsonResponse({
-            error: "Не удалось проверить частоту отправки."
-        }, 503);
-    }
+    return jsonResponse({
+        error: "Не удалось проверить частоту отправки."
+    }, 503);
+   }
 
     if (!rateLimit.allowed) {
         return new Response(
