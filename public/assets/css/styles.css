@@ -1800,3 +1800,32 @@ textarea:focus-visible {
     width: 16px;
     height: 16px;
 }
+
+/* SVG ICONS — MAIN PAGE */
+
+.eyebrow .svg-icon {
+    width: 12px;
+    height: 12px;
+    margin: 0 5px;
+    vertical-align: -2px;
+}
+
+.decor .svg-icon {
+    width: 1em;
+    height: 1em;
+}
+
+.intro-icon .svg-icon {
+    width: 25px;
+    height: 25px;
+}
+
+.preview-header .svg-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.envelope-seal .svg-icon {
+    width: 19px;
+    height: 19px;
+}
