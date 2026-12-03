@@ -170,7 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const payload = {
             nickname: nicknameInput.value.trim(),
             isAnonymous: anonymousCheckbox.checked,
-            message: messageInput.value.trim()
+            message: messageInput.value.trim(),
             website: honeypotInput.value
         };
 
