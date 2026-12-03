@@ -217,17 +217,6 @@ async function requireAdmin(request, env) {
 
 export async function onRequestGet({ request, env }) {
 
-       // 1. CHECK REQUEST ORIGIN
-
-    const origin = request.headers.get("Origin");
-    const expectedOrigin = new URL(request.url).origin;
-
-    if (!origin || origin !== expectedOrigin) {
-        return jsonResponse({
-            error: "Источник запроса не разрешён."
-        }, 403);
-    }
-
     const authError = await requireAdmin(request, env);
 
     if (authError) {
@@ -293,6 +282,19 @@ export async function onRequestGet({ request, env }) {
 // =========================================
 
 export async function onRequestPatch({ request, env }) {
+
+    // 1. CHECK REQUEST ORIGIN
+
+    const origin = request.headers.get("Origin");
+    const expectedOrigin = new URL(request.url).origin;
+
+    if (!origin || origin !== expectedOrigin) {
+        return jsonResponse({
+            error: "Источник запроса не разрешён."
+        }, 403);
+    }
+
+    const authError = await requireAdmin(request, env);
 
     const authError = await requireAdmin(request, env);
 
