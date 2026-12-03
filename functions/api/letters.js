@@ -239,6 +239,12 @@ export async function onRequestPost({ request, env }) {
     }, 503);
    }
 
+       if (rateLimit.unavailable) {
+        return jsonResponse({
+            error: "Не удалось определить источник запроса."
+        }, 503);
+       }
+
     if (!rateLimit.allowed) {
         return new Response(
             JSON.stringify({
