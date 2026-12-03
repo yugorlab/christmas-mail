@@ -1753,3 +1753,20 @@ textarea:focus-visible {
     white-space: nowrap;
     border: 0;
 }
+
+/* Link to the official Kyodo circle */
+
+.hero-circle-link {
+    margin-top: 20px;
+    margin-bottom: 28px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.85;
+}
+
+.hero-circle-link a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+}
